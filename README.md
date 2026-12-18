@@ -16,12 +16,20 @@ Eine schlanke Einkaufslisten-App auf Basis von [Flet](https://flet.dev/) für De
 
 Die App läuft ohne Installation direkt im Browser (inkl. iPhone/iOS „Zum Home-Bildschirm“) und kommuniziert mit deinem eigenen, lokal im Browser gespeicherten Token direkt mit der Todoist API:
 
-- **Schlanke PWA (empfohlen für iOS/iPhone & Browser):** https://toru8u.github.io/AntigravityEinkaufsliste/
-- **Flet Web-Version (Python/Pyodide):** https://toru8u.github.io/AntigravityEinkaufsliste/flet/
+- **PWA öffnen:** https://toru8u.github.io/AntigravityEinkaufsliste/
 
 ## Downloads
 
 Fertige Builds für **Android (APK)**, **Windows**, **Linux** und **macOS** werden automatisch über GitHub Actions erstellt und unter [Releases](https://github.com/Toru8u/AntigravityEinkaufsliste/releases) bereitgestellt.
+
+### macOS-Hinweis (Gatekeeper)
+
+Da das macOS-App-Bundle nicht von Apple notarisiert/signiert ist, blockiert macOS Gatekeeper den ersten Start nach dem Entpacken der ZIP-Datei unter Umständen. Entferne in diesem Fall im Terminal einmalig das Quarantäne-Attribut:
+
+```bash
+xattr -drs com.apple.quarantine AntigravityEinkaufsliste.app
+open AntigravityEinkaufsliste.app
+```
 
 ## Installation & Start
 

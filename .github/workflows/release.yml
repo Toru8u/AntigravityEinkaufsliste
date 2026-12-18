@@ -22,7 +22,7 @@ env:
 jobs:
   test:
     name: Run Unit Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -44,12 +44,13 @@ jobs:
     name: Build (${{ matrix.target }})
     needs: test
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
           - target: apk
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
             artifact_name: android-apk
           - target: linux
             runner: ubuntu-24.04
@@ -164,7 +165,7 @@ jobs:
   release:
     name: Attach Assets to GitHub Release
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     steps:
       - name: Download build artifacts

@@ -17,11 +17,10 @@ concurrency:
 
 env:
   PYTHONUTF8: "1"
-  FLET_CLI_NO_RICH_OUTPUT: "1"
 
 jobs:
   build:
-    name: Build PWA & Flet Web
+    name: Build & Test PWA
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -40,23 +39,12 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -v
 
-      - name: Setup Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.29.2"
-          channel: "stable"
-          cache: true
-
-      - name: Build Flet Web app
-        run: flet build web --base-url /AntigravityEinkaufsliste/flet/ --no-rich-output -v
-
       - name: Assemble GitHub Pages site
         run: |
           rm -rf _site
-          mkdir -p _site/flet
+          mkdir -p _site
           cp -R web/. _site/
           rm -f _site/export_catalog.py
-          cp -R build/web/. _site/flet/
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages
