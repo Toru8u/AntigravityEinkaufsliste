@@ -1,0 +1,27 @@
+[project]
+name = "AntigravityEinkaufsliste"
+version = "1.0"
+
+[tool.flet]
+product = "AntigravityEinkaufsliste"
+build_number = 2
+
+[tool.flet.app]
+exclude = [
+    ".env",
+    ".env.example",
+    ".git",
+    ".gitignore",
+    ".venv",
+    "__pycache__",
+    ".DS_Store",
+    "LICENSE",
+    "README.md",
+    "test_app_version.py",
+    "test_categorizer.py",
+    "test_emoji_enricher.py",
+    "test_quantity.py",
+    "test_quick_add.py",
+    "test_todoist_cleanup.py",
+    "test_todoist_config.py",
+]
