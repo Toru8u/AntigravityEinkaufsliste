@@ -21,7 +21,7 @@ Fertige Builds für **Android (APK)**, **Windows**, **Linux** und **macOS** werd
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt "flet[all]==0.28.3"
 python main.py
 ```
 
