@@ -52,10 +52,10 @@ jobs:
             runner: ubuntu-latest
             artifact_name: android-apk
           - target: linux
-            runner: ubuntu-latest
+            runner: ubuntu-24.04
             artifact_name: linux-x64
           - target: windows
-            runner: windows-latest
+            runner: windows-2022
             artifact_name: windows-x64
           - target: macos
             runner: macos-latest
@@ -114,6 +114,13 @@ jobs:
         run: |
           APP_VERSION=$(python -c "import tomllib, pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text(encoding='utf-8'))['project']['version'])")
           echo "APP_VERSION=${APP_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Configure Linux compiler flags
+        if: matrix.target == 'linux'
+        shell: bash
+        run: |
+          echo "CFLAGS=-Wno-macro-redefined" >> "$GITHUB_ENV"
+          echo "CXXFLAGS=-Wno-macro-redefined" >> "$GITHUB_ENV"
 
       - name: Build with Flet
         shell: bash
