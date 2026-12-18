@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
+import sys
 import uuid
+
+if sys.platform == "emscripten":
+    try:
+        import pyodide_http
+
+        pyodide_http.patch_all()
+    except ImportError:
+        pass
 
 import flet as ft
 import requests

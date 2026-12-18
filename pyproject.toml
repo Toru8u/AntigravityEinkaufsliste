@@ -29,4 +29,6 @@ exclude = [
     "test_quick_add.py",
     "test_todoist_cleanup.py",
     "test_todoist_config.py",
+    "test_web_catalog.py",
+    "web",
 ]

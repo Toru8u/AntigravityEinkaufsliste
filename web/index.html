@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Einkaufsliste">
+  <title>AntigravityEinkaufsliste</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-title-wrap">
+        <h1 class="header-title" id="listTitle">Einkaufsliste</h1>
+        <p class="header-subtitle" id="listSubtitle">Todoist Web-App</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="refreshBtn" title="Neu laden" aria-label="Neu laden">↻</button>
+        <button type="button" class="icon-btn" id="sortBtn" title="Nach Supermarkt sortieren" aria-label="Sortieren">⇅</button>
+        <div class="settings-menu">
+          <button
+            type="button"
+            class="icon-btn"
+            id="settingsMenuBtn"
+            title="Einstellungen"
+            aria-label="Einstellungen"
+            aria-expanded="false"
+            aria-controls="settingsMenu"
+          >⚙</button>
+          <div class="menu-popover" id="settingsMenu" hidden>
+            <button type="button" class="menu-item" id="menuConnectionBtn">🔗 Todoist-Verbindung</button>
+            <button type="button" class="menu-item" id="menuSortBtn">⇅ Sortieren</button>
+            <button type="button" class="menu-item" id="menuFavoritesBtn">⭐ Favoriten verwalten</button>
+            <button type="button" class="menu-item" id="menuCategoriesBtn">↕ Kategorien priorisieren</button>
+            <button type="button" class="menu-item" id="menuCleanupBtn">🧹 Erledigte löschen</button>
+            <div class="menu-divider"></div>
+            <button type="button" class="menu-item" id="menuAboutBtn">ℹ Über / Flet-Web-Version</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <form class="composer" id="addForm">
+        <input
+          type="text"
+          class="input"
+          id="taskInput"
+          placeholder="Artikel hinzufügen (z. B. Milch)..."
+          autocomplete="off"
+          aria-label="Artikel hinzufügen"
+        >
+        <button type="submit" class="btn btn-primary">Hinzufügen</button>
+      </form>
+
+      <div class="chip-scroller" id="suggestionsRow" hidden aria-label="Vorschläge"></div>
+      <div class="chip-scroller" id="quickAddRow" aria-label="Favoriten"></div>
+
+      <section class="empty-card" id="emptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">🛒</div>
+        <h2 id="emptyTitle">Todoist ist noch nicht eingerichtet</h2>
+        <p id="emptyDesc">Hinterlege deinen Todoist API-Token lokal im Browser und wähle deine Einkaufsliste aus.</p>
+        <button type="button" class="btn btn-primary" id="emptySetupBtn">Todoist jetzt einrichten</button>
+      </section>
+
+      <ul class="task-list" id="taskList" aria-label="Einkaufsliste"></ul>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- 1. Todoist-Verbindung -->
+  <dialog id="connectionDialog" closedby="any" aria-labelledby="connectionDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h2 id="connectionDialogTitle">Todoist-Verbindung</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-content">
+        <label class="field-label">
+          Todoist API-Token
+          <div class="field-row">
+            <input type="password" class="input" id="tokenInput" placeholder="API-Token einfügen" autocomplete="off">
+            <button type="button" class="icon-btn" id="toggleTokenBtn" title="Token anzeigen" aria-label="Token anzeigen">👁</button>
+          </div>
+        </label>
+        <p class="hint">Todoist → Einstellungen → Integrationen → Entwickler (wird nur lokal im Browser gespeichert).</p>
+
+        <div class="field-row">
+          <button type="button" class="btn btn-primary" id="loadCandidatesBtn">Aufgaben laden</button>
+        </div>
+        <p class="status-line" id="connectionStatus">Gib deinen Token ein und lade deine Aufgaben.</p>
+
+        <input
+          type="search"
+          class="input"
+          id="candidateFilterInput"
+          placeholder="Aufgaben filtern (z. B. Einkauf)..."
+          aria-label="Aufgaben filtern"
+          hidden
+        >
+        <div class="scroll-list" id="candidatesList" hidden></div>
+
+        <label class="field-label">
+          Einkaufslisten-Aufgaben-ID
+          <input type="text" class="input" id="taskIdInput" placeholder="Oben auswählen oder ID direkt eingeben">
+        </label>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn" data-close-dialog>Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="saveConnectionBtn">Speichern</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 2. Favoriten & Emojis -->
+  <dialog id="favoritesDialog" closedby="any" aria-labelledby="favoritesDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h2 id="favoritesDialogTitle">Favoriten &amp; Emojis</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-content">
+        <div class="field-row">
+          <input type="text" class="input" id="favNameInput" placeholder="Produkt (z. B. Joghurt)" aria-label="Produktname">
+          <input type="text" class="input" id="favEmojiInput" placeholder="🥣" style="width: 78px; flex: 0 0 78px;" aria-label="Emoji">
+        </div>
+        <div class="field-row" style="justify-content: space-between;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="favEmojiOnlyInput">
+            Nur Emoji in Leiste
+          </label>
+          <div class="field-row">
+            <button type="button" class="btn" id="favCancelEditBtn" hidden>Abbrechen</button>
+            <button type="button" class="btn btn-primary" id="favSubmitBtn">Hinzufügen</button>
+          </div>
+        </div>
+        <div class="scroll-list" id="favoritesManageList"></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn" id="resetFavoritesBtn">Standard</button>
+        <button type="button" class="btn" data-close-dialog>Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="saveFavoritesBtn">Speichern</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 3. Kategorien priorisieren -->
+  <dialog id="categoriesDialog" closedby="any" aria-labelledby="categoriesDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h2 id="categoriesDialogTitle">Kategorien priorisieren</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-content">
+        <div class="scroll-list" id="categoriesManageList" style="max-height: 360px;"></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn" id="resetCategoriesBtn">Standard</button>
+        <button type="button" class="btn" data-close-dialog>Abbrechen</button>
+        <button type="button" class="btn btn-primary" id="saveCategoriesBtn">Speichern</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Erledigte löschen -->
+  <dialog id="cleanupDialog" closedby="any" aria-labelledby="cleanupDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h2 id="cleanupDialogTitle">Erledigte endgültig löschen?</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-content">
+        <p class="hint" id="cleanupMessage">
+          Alle abgeschlossenen Unteraufgaben deiner Einkaufsliste werden unwiderruflich aus Todoist gelöscht.
+        </p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn" id="cleanupCancelBtn" data-close-dialog>Abbrechen</button>
+        <button type="button" class="btn btn-danger" id="cleanupConfirmBtn">Endgültig löschen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Über / Info -->
+  <dialog id="aboutDialog" closedby="any" aria-labelledby="aboutDialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <h2 id="aboutDialogTitle">AntigravityEinkaufsliste</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-content">
+        <p class="status-line" id="aboutVersionText" style="font-weight: 700;">Version 1.0</p>
+        <p class="hint">
+          Inoffizielle Einkaufslisten-App für Todoist (nicht verbunden mit Doist). Alle API-Anfragen laufen direkt von deinem Browser an api.todoist.com.
+        </p>
+        <div class="link-list">
+          <a class="btn link-btn" id="aboutGithubLink" href="https://github.com/Toru8u/AntigravityEinkaufsliste" target="_blank" rel="noopener noreferrer">
+            GitHub-Projekt öffnen ↗
+          </a>
+          <a class="btn link-btn" href="./flet/">
+            Flet Web-Version (Python/Pyodide) öffnen →
+          </a>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn btn-primary" data-close-dialog>Schließen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

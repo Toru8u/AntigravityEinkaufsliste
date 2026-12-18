@@ -1,3 +1,4 @@
 flet==0.28.3
+pyodide-http>=0.2.2
 requests>=2.31.0
 todoist-api-python==3.1.0

@@ -1,0 +1,1754 @@
+{
+  "version": "1.0",
+  "build_number": 2,
+  "github_repo_url": "https://github.com/Toru8u/AntigravityEinkaufsliste",
+  "categories": {
+    "gemuese": {
+      "id": "gemuese",
+      "label": "Obst & Gemüse",
+      "emoji": "🥦",
+      "rank": 0
+    },
+    "kuehl": {
+      "id": "kuehl",
+      "label": "Kühlregal",
+      "emoji": "🧀",
+      "rank": 1
+    },
+    "fleisch": {
+      "id": "fleisch",
+      "label": "Fleisch & Wurst",
+      "emoji": "🥩",
+      "rank": 2
+    },
+    "brot": {
+      "id": "brot",
+      "label": "Brot & Backwaren",
+      "emoji": "🥖",
+      "rank": 3
+    },
+    "vorrat": {
+      "id": "vorrat",
+      "label": "Vorrat & Konserven",
+      "emoji": "🍝",
+      "rank": 4
+    },
+    "tiefkuehl": {
+      "id": "tiefkuehl",
+      "label": "Tiefkühl",
+      "emoji": "🧊",
+      "rank": 5
+    },
+    "getraenke": {
+      "id": "getraenke",
+      "label": "Getränke",
+      "emoji": "🥤",
+      "rank": 6
+    },
+    "snacks": {
+      "id": "snacks",
+      "label": "Snacks & Kaffee",
+      "emoji": "🍫",
+      "rank": 7
+    },
+    "haushalt": {
+      "id": "haushalt",
+      "label": "Haushalt & Drogerie",
+      "emoji": "🧻",
+      "rank": 8
+    },
+    "sonstiges": {
+      "id": "sonstiges",
+      "label": "Sonstiges",
+      "emoji": "📦",
+      "rank": 9
+    }
+  },
+  "default_category_order": [
+    "gemuese",
+    "kuehl",
+    "fleisch",
+    "brot",
+    "vorrat",
+    "tiefkuehl",
+    "getraenke",
+    "snacks",
+    "haushalt",
+    "sonstiges"
+  ],
+  "category_override_rules": [
+    {
+      "category_id": "tiefkuehl",
+      "substrings": [
+        "tiefkühl",
+        "tiefkuehl",
+        "fischstäbchen",
+        "pommes",
+        "kroketten",
+        "speiseeis",
+        "vanilleeis",
+        "schokoeis",
+        "stieleis",
+        "eiswürfel",
+        "blätterteig"
+      ],
+      "word_patterns": [
+        "\\btk\\b",
+        "\\btk-[a-zäöüß]+",
+        "\\beis\\b"
+      ]
+    },
+    {
+      "category_id": "haushalt",
+      "substrings": [
+        "backpapier",
+        "küchenpapier",
+        "küchenrolle",
+        "toilettenpapier",
+        "klopapier",
+        "taschentücher",
+        "feuchttücher",
+        "teelicht",
+        "alufolie",
+        "frischhaltefolie",
+        "müllbeutel",
+        "gefrierbeutel",
+        "spülmittel",
+        "spültabs",
+        "geschirrspül",
+        "waschmittel",
+        "weichspüler",
+        "glasreiniger",
+        "badreiniger",
+        "allzweckreiniger",
+        "zahnpasta",
+        "zahnbürste",
+        "handseife",
+        "duschgel",
+        "katzenfutter",
+        "hundefutter",
+        "katzenstreu"
+      ],
+      "word_patterns": []
+    },
+    {
+      "category_id": "getraenke",
+      "substrings": [
+        "schorle",
+        "eistee",
+        "hafermilch",
+        "haferdrink",
+        "mandelmilch",
+        "mandeldrink",
+        "sojamilch",
+        "sojadrink",
+        "mineralwasser",
+        "limonade",
+        "energydrink",
+        "weißwein",
+        "rotwein",
+        "roséwein",
+        "glühwein",
+        "apfelwein",
+        "weizenbier"
+      ],
+      "word_patterns": [
+        "[a-zäöüß]*saft\\b"
+      ]
+    },
+    {
+      "category_id": "snacks",
+      "substrings": [
+        "kartoffelchips",
+        "tortillachips",
+        "nachos",
+        "salzstangen",
+        "schokolade",
+        "gummibärchen",
+        "nutella",
+        "nussnougat",
+        "erdnussbutter",
+        "müsli",
+        "cornflakes",
+        "kaffee",
+        "espresso",
+        "cappuccino",
+        "kakao"
+      ],
+      "word_patterns": []
+    },
+    {
+      "category_id": "vorrat",
+      "substrings": [
+        "tomatenmark",
+        "dosentomaten",
+        "passierte tomaten",
+        "gehackte tomaten",
+        "tomatensauce",
+        "tomatensoße",
+        "tomatensuppe",
+        "kokosmilch",
+        "kondensmilch",
+        "milchreis",
+        "apfelmus",
+        "marmelade",
+        "konfitüre",
+        "zwieback",
+        "gemüsebrühe",
+        "hühnerbrühe",
+        "rinderbrühe",
+        "knoblauchpulver",
+        "zwiebelpulver",
+        "paprikapulver",
+        "kräutersalz",
+        "trockenhefe",
+        "kartoffelpüree",
+        "gewürzgurken",
+        "cornichons",
+        "olivenöl",
+        "sonnenblumenöl",
+        "rapsöl",
+        "sesamöl",
+        "kokosöl",
+        "speiseöl",
+        "ketchup",
+        "mayonnaise",
+        "pesto",
+        "senf",
+        "essig",
+        "balsamico",
+        "sojasauce",
+        "sojasoße",
+        "paniermehl",
+        "semmelbrösel",
+        "backpulver",
+        "vanillezucker",
+        "kidneybohnen",
+        "kichererbsen",
+        "dosenmais"
+      ],
+      "word_patterns": []
+    },
+    {
+      "category_id": "brot",
+      "substrings": [
+        "knoblauchbaguette",
+        "käsebrötchen",
+        "milchbrötchen",
+        "buttercroissant",
+        "knäckebrot",
+        "toastbrot",
+        "vollkornbrot",
+        "fladenbrot",
+        "schwarzbrot",
+        "mischbrot",
+        "bauernbrot",
+        "baguette",
+        "ciabatta",
+        "croissant",
+        "laugenstange",
+        "laugenbrezel",
+        "brezel",
+        "burger buns",
+        "hefezopf"
+      ],
+      "word_patterns": [
+        "[a-zäöüß]*kuchen\\b"
+      ]
+    },
+    {
+      "category_id": "kuehl",
+      "substrings": [
+        "kräuterbutter",
+        "knoblauchbutter",
+        "fleischsalat",
+        "kartoffelsalat",
+        "nudelsalat",
+        "heringssalat",
+        "frischkäse",
+        "hüttenkäse",
+        "streichkäse",
+        "schmelzkäse",
+        "butterkäse",
+        "buttermilch",
+        "schlagsahne",
+        "saure sahne",
+        "kochsahne",
+        "crème fraîche",
+        "creme fraiche"
+      ],
+      "word_patterns": []
+    },
+    {
+      "category_id": "fleisch",
+      "substrings": [
+        "schweinefilet",
+        "schweinefleisch",
+        "schweineschnitzel",
+        "schweinenacken",
+        "rinderhack",
+        "hackfleisch",
+        "hähnchenbrust",
+        "hähnchenfilet",
+        "putenbrust",
+        "putenschnitzel",
+        "leberwurst",
+        "teewurst",
+        "mettwurst",
+        "bratwurst",
+        "currywurst",
+        "bockwurst",
+        "weißwurst",
+        "räucherlachs"
+      ],
+      "word_patterns": []
+    },
+    {
+      "category_id": "gemuese",
+      "substrings": [
+        "weintrauben",
+        "cocktailtomaten",
+        "cherrytomaten",
+        "rispentomaten",
+        "frühlingszwiebel",
+        "lauchzwiebel",
+        "süßkartoffel",
+        "eisbergsalat",
+        "feldsalat",
+        "kopfsalat",
+        "rucola",
+        "buschbohnen",
+        "grüne bohnen",
+        "zuckerschoten",
+        "champignons"
+      ],
+      "word_patterns": []
+    }
+  ],
+  "category_rules": [
+    {
+      "category_id": "gemuese",
+      "substrings": [
+        "gurke",
+        "zwiebel",
+        "tomate",
+        "paprika",
+        "kartoffel",
+        "karotte",
+        "möhre",
+        "möhren",
+        "zucchini",
+        "aubergine",
+        "brokkoli",
+        "blumenkohl",
+        "rosenkohl",
+        "rotkohl",
+        "weißkohl",
+        "spitzkohl",
+        "chinakohl",
+        "kohlrabi",
+        "wirsing",
+        "spinat",
+        "salat",
+        "radieschen",
+        "sellerie",
+        "fenchel",
+        "porree",
+        "knoblauch",
+        "ingwer",
+        "chili",
+        "avocado",
+        "kürbis",
+        "spargel",
+        "rote bete",
+        "petersilie",
+        "schnittlauch",
+        "basilikum",
+        "koriander",
+        "minze",
+        "dill",
+        "rosmarin",
+        "thymian",
+        "pilz",
+        "pfifferling",
+        "apfel",
+        "äpfel",
+        "birne",
+        "banane",
+        "orange",
+        "mandarine",
+        "clementine",
+        "zitrone",
+        "limette",
+        "grapefruit",
+        "traube",
+        "erdbeere",
+        "himbeere",
+        "blaubeere",
+        "heidelbeere",
+        "brombeere",
+        "johannisbeere",
+        "kirsche",
+        "pflaume",
+        "zwetschge",
+        "pfirsich",
+        "nektarine",
+        "aprikose",
+        "mango",
+        "ananas",
+        "melone",
+        "kiwi",
+        "granatapfel",
+        "gemüse"
+      ],
+      "word_patterns": [
+        "\\blauch\\b",
+        "\\bobst\\b",
+        "\\bkohl\\b",
+        "\\bkräuter\\b",
+        "\\bmaiskolben\\b"
+      ]
+    },
+    {
+      "category_id": "kuehl",
+      "substrings": [
+        "joghurt",
+        "yogurt",
+        "quark",
+        "magerquark",
+        "speisequark",
+        "skyr",
+        "kefir",
+        "milch",
+        "käse",
+        "gouda",
+        "emmentaler",
+        "edamer",
+        "camembert",
+        "mozzarella",
+        "parmesan",
+        "feta",
+        "hirtenkäse",
+        "ricotta",
+        "mascarpone",
+        "cheddar",
+        "butter",
+        "margarine",
+        "sahne",
+        "schmand",
+        "pudding",
+        "milchschnitte",
+        "tofu",
+        "tempeh",
+        "hummus",
+        "tzatziki",
+        "zaziki",
+        "hefe",
+        "frischei",
+        "freilandei"
+      ],
+      "word_patterns": [
+        "\\bei\\b",
+        "\\beier\\b",
+        "\\bbio-?eier\\b"
+      ]
+    },
+    {
+      "category_id": "fleisch",
+      "substrings": [
+        "fleisch",
+        "wurst",
+        "würstchen",
+        "wiener",
+        "salami",
+        "schinken",
+        "speck",
+        "bacon",
+        "aufschnitt",
+        "mortadella",
+        "lyoner",
+        "hähnchen",
+        "hühnchen",
+        "pute",
+        "ente",
+        "rind",
+        "schwein",
+        "kalb",
+        "lamm",
+        "steak",
+        "schnitzel",
+        "frikadelle",
+        "boulette",
+        "geflügel",
+        "lachs",
+        "forelle",
+        "garnele",
+        "shrimp",
+        "hering",
+        "matjes",
+        "kabeljau",
+        "seelachs"
+      ],
+      "word_patterns": [
+        "\\bfisch\\b",
+        "\\bhack\\b"
+      ]
+    },
+    {
+      "category_id": "brot",
+      "substrings": [
+        "brötchen",
+        "semmel",
+        "schrippe",
+        "weck",
+        "bagel",
+        "tortilla",
+        "wrap",
+        "pita",
+        "toast",
+        "gebäck",
+        "kuchen",
+        "berliner",
+        "donut",
+        "muffin"
+      ],
+      "word_patterns": [
+        "\\bbrot\\b",
+        "[a-zäöüß]+brot\\b"
+      ]
+    },
+    {
+      "category_id": "vorrat",
+      "substrings": [
+        "nudel",
+        "pasta",
+        "spaghetti",
+        "penne",
+        "fusilli",
+        "rigatoni",
+        "tagliatelle",
+        "lasagne",
+        "gnocchi",
+        "couscous",
+        "bulgur",
+        "quinoa",
+        "haferflocken",
+        "zucker",
+        "honig",
+        "ahornsirup",
+        "agavendicksaft",
+        "brühe",
+        "gewürz",
+        "pfeffer",
+        "paprika edelsüß",
+        "oregano",
+        "zimt",
+        "muskat",
+        "curry",
+        "speisestärke",
+        "linsen",
+        "bohnen",
+        "erbsen",
+        "thunfisch",
+        "oliven",
+        "kapern",
+        "suppe",
+        "eintopf",
+        "soße",
+        "sauce"
+      ],
+      "word_patterns": [
+        "\\breis\\b",
+        "\\bmehl\\b",
+        "\\bsalz\\b",
+        "\\böl\\b",
+        "\\bmais\\b"
+      ]
+    },
+    {
+      "category_id": "getraenke",
+      "substrings": [
+        "wasser",
+        "sprudel",
+        "cola",
+        "fanta",
+        "sprite",
+        "spezi",
+        "sirup",
+        "prosecco",
+        "champagner",
+        "alkoholfrei"
+      ],
+      "word_patterns": [
+        "\\bbier\\b",
+        "\\bwein\\b",
+        "\\bsekt\\b",
+        "\\blimo\\b",
+        "\\bmate\\b"
+      ]
+    },
+    {
+      "category_id": "snacks",
+      "substrings": [
+        "keks",
+        "cracker",
+        "praline",
+        "bonbon",
+        "lakritz",
+        "popcorn",
+        "studentenfutter",
+        "erdnüsse",
+        "cashew",
+        "mandeln",
+        "walnüsse",
+        "haselnüsse",
+        "pistazien",
+        "riegel",
+        "müsliriegel",
+        "schokoriegel",
+        "knabber",
+        "kräutertee",
+        "schwarztee",
+        "grüntee",
+        "früchtetee",
+        "kamillentee",
+        "pfefferminztee"
+      ],
+      "word_patterns": [
+        "\\bchips\\b",
+        "\\bnüsse\\b",
+        "\\btee\\b"
+      ]
+    },
+    {
+      "category_id": "haushalt",
+      "substrings": [
+        "reiniger",
+        "putzmittel",
+        "schwamm",
+        "schwämme",
+        "spüllappen",
+        "lappen",
+        "shampoo",
+        "conditioner",
+        "spülung",
+        "rasierer",
+        "rasierklingen",
+        "wattestäbchen",
+        "wattepads",
+        "tampons",
+        "binden",
+        "windeln",
+        "creme",
+        "lotion",
+        "sonnencreme",
+        "deo",
+        "parfüm",
+        "kerze",
+        "streichhölzer",
+        "feuerzeug",
+        "batterie",
+        "glühbirne",
+        "serviette"
+      ],
+      "word_patterns": [
+        "\\bseife\\b",
+        "\\bdeo\\b",
+        "\\btabs\\b"
+      ]
+    }
+  ],
+  "emoji_override_rules": [
+    {
+      "emoji": null,
+      "substrings": [
+        "kartoffelchips",
+        "tortillachips",
+        "knoblauchpulver",
+        "zwiebelpulver",
+        "paprikapulver",
+        "gemüsebrühe",
+        "hühnerbrühe",
+        "rinderbrühe",
+        "apfelessig",
+        "zwieback",
+        "fleischsalat",
+        "kartoffelsalat",
+        "nudelsalat",
+        "heringssalat",
+        "kräutersalz",
+        "backpapier",
+        "alufolie",
+        "frischhaltefolie",
+        "müllbeutel",
+        "gefrierbeutel",
+        "spülmittel",
+        "spültabs",
+        "geschirrspül",
+        "waschmittel",
+        "weichspüler",
+        "glasreiniger",
+        "badreiniger",
+        "allzweckreiniger",
+        "sonnenblumenöl",
+        "rapsöl",
+        "sesamöl",
+        "kokosöl",
+        "speiseöl",
+        "apfelmus",
+        "marmelade",
+        "konfitüre"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍠",
+      "substrings": [
+        "süßkartoffel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥫",
+      "substrings": [
+        "tomatenmark",
+        "dosentomaten",
+        "passierte tomaten",
+        "gehackte tomaten",
+        "tomatensauce",
+        "tomatensoße",
+        "tomatensuppe"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧃",
+      "substrings": [],
+      "word_patterns": [
+        "[a-zäöüß]*saft\\b"
+      ]
+    },
+    {
+      "emoji": "🥥",
+      "substrings": [
+        "kokosmilch"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥛",
+      "substrings": [
+        "hafermilch",
+        "haferdrink",
+        "mandelmilch",
+        "mandeldrink",
+        "sojamilch",
+        "sojadrink"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥖",
+      "substrings": [
+        "knoblauchbaguette"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍞",
+      "substrings": [
+        "käsebrötchen",
+        "milchbrötchen"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥐",
+      "substrings": [
+        "buttercroissant",
+        "croissant"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧈",
+      "substrings": [
+        "kräuterbutter",
+        "knoblauchbutter"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥜",
+      "substrings": [
+        "erdnussbutter"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍚",
+      "substrings": [
+        "milchreis"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍟",
+      "substrings": [
+        "pommes"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍕",
+      "substrings": [
+        "tiefkühlpizza",
+        "pizza"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🐟",
+      "substrings": [
+        "fischstäbchen"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧊",
+      "substrings": [
+        "eiswürfel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥬",
+      "substrings": [
+        "eisbergsalat"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍨",
+      "substrings": [
+        "speiseeis",
+        "vanilleeis",
+        "schokoeis",
+        "stieleis"
+      ],
+      "word_patterns": [
+        "\\beis\\b"
+      ]
+    },
+    {
+      "emoji": "🍰",
+      "substrings": [],
+      "word_patterns": [
+        "[a-zäöüß]*kuchen\\b"
+      ]
+    },
+    {
+      "emoji": "🕯️",
+      "substrings": [
+        "teelicht",
+        "kerze"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍇",
+      "substrings": [
+        "weintrauben"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥩",
+      "substrings": [
+        "schweinefilet",
+        "schweinefleisch",
+        "schweineschnitzel",
+        "schweinenacken"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫒",
+      "substrings": [
+        "olivenöl"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥒",
+      "substrings": [
+        "gewürzgurken",
+        "cornichons"
+      ],
+      "word_patterns": []
+    }
+  ],
+  "product_emoji_rules": [
+    {
+      "emoji": "🥦",
+      "substrings": [
+        "brokkoli"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥕",
+      "substrings": [
+        "karotte",
+        "möhre",
+        "möhren"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥒",
+      "substrings": [
+        "gurke"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧅",
+      "substrings": [
+        "zwiebel",
+        "frühlingszwiebel",
+        "lauchzwiebel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧄",
+      "substrings": [
+        "knoblauch"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍅",
+      "substrings": [
+        "tomate",
+        "cocktailtomaten",
+        "cherrytomaten",
+        "rispentomaten"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫑",
+      "substrings": [
+        "paprika"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🌶️",
+      "substrings": [
+        "chili",
+        "peperoni"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥔",
+      "substrings": [
+        "kartoffel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥬",
+      "substrings": [
+        "salat",
+        "feldsalat",
+        "kopfsalat",
+        "rucola",
+        "spinat",
+        "wirsing",
+        "chinakohl",
+        "spitzkohl",
+        "weißkohl",
+        "rotkohl",
+        "blumenkohl",
+        "rosenkohl",
+        "kohlrabi"
+      ],
+      "word_patterns": [
+        "\\bkohl\\b"
+      ]
+    },
+    {
+      "emoji": "🍆",
+      "substrings": [
+        "aubergine"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥑",
+      "substrings": [
+        "avocado"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🎃",
+      "substrings": [
+        "kürbis"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍄",
+      "substrings": [
+        "pilz",
+        "champignons",
+        "pfifferling"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫚",
+      "substrings": [
+        "ingwer"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🌽",
+      "substrings": [
+        "maiskolben"
+      ],
+      "word_patterns": [
+        "\\bmais\\b"
+      ]
+    },
+    {
+      "emoji": "🫛",
+      "substrings": [
+        "erbsen",
+        "zuckerschoten"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫘",
+      "substrings": [
+        "bohnen",
+        "kidneybohnen"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫒",
+      "substrings": [
+        "oliven"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍎",
+      "substrings": [
+        "apfel",
+        "äpfel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍐",
+      "substrings": [
+        "birne"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍌",
+      "substrings": [
+        "banane"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍊",
+      "substrings": [
+        "orange",
+        "mandarine",
+        "clementine"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍋",
+      "substrings": [
+        "zitrone"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍓",
+      "substrings": [
+        "erdbeere"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫐",
+      "substrings": [
+        "blaubeere",
+        "heidelbeere"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍒",
+      "substrings": [
+        "kirsche"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍑",
+      "substrings": [
+        "pfirsich",
+        "nektarine",
+        "aprikose"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥭",
+      "substrings": [
+        "mango"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍍",
+      "substrings": [
+        "ananas"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍉",
+      "substrings": [
+        "melone",
+        "wassermelone"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥝",
+      "substrings": [
+        "kiwi"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍇",
+      "substrings": [
+        "traube"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🌿",
+      "substrings": [
+        "petersilie",
+        "basilikum",
+        "schnittlauch",
+        "koriander",
+        "minze",
+        "dill",
+        "rosmarin",
+        "thymian"
+      ],
+      "word_patterns": [
+        "\\bkräuter\\b"
+      ]
+    },
+    {
+      "emoji": "🧀",
+      "substrings": [
+        "käse",
+        "gouda",
+        "emmentaler",
+        "edamer",
+        "camembert",
+        "mozzarella",
+        "parmesan",
+        "feta",
+        "cheddar",
+        "ricotta",
+        "frischkäse",
+        "hirtenkäse"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥛",
+      "substrings": [
+        "milch",
+        "buttermilch"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧈",
+      "substrings": [
+        "butter",
+        "margarine"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥚",
+      "substrings": [
+        "frischei",
+        "freilandei"
+      ],
+      "word_patterns": [
+        "\\bei\\b",
+        "\\beier\\b",
+        "\\bbio-?eier\\b"
+      ]
+    },
+    {
+      "emoji": "🍮",
+      "substrings": [
+        "pudding"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍗",
+      "substrings": [
+        "hähnchen",
+        "hühnchen",
+        "pute",
+        "geflügel",
+        "ente"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥓",
+      "substrings": [
+        "bacon",
+        "speck"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🌭",
+      "substrings": [
+        "würstchen",
+        "bratwurst",
+        "bockwurst",
+        "weißwurst",
+        "currywurst",
+        "wiener"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥩",
+      "substrings": [
+        "steak",
+        "fleisch",
+        "hackfleisch",
+        "rinderhack",
+        "schnitzel",
+        "rind",
+        "schwein",
+        "kalb",
+        "lamm"
+      ],
+      "word_patterns": [
+        "\\bhack\\b"
+      ]
+    },
+    {
+      "emoji": "🐟",
+      "substrings": [
+        "lachs",
+        "räucherlachs",
+        "forelle",
+        "hering",
+        "matjes",
+        "kabeljau",
+        "seelachs",
+        "thunfisch"
+      ],
+      "word_patterns": [
+        "\\bfisch\\b"
+      ]
+    },
+    {
+      "emoji": "🦐",
+      "substrings": [
+        "garnele",
+        "shrimp"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥖",
+      "substrings": [
+        "baguette",
+        "ciabatta"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥨",
+      "substrings": [
+        "brezel",
+        "laugenbrezel",
+        "laugenstange"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🥯",
+      "substrings": [
+        "bagel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍩",
+      "substrings": [
+        "donut"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧁",
+      "substrings": [
+        "muffin"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🫓",
+      "substrings": [
+        "tortilla",
+        "wrap",
+        "pita",
+        "fladenbrot"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍞",
+      "substrings": [
+        "toast",
+        "brötchen",
+        "semmel",
+        "schrippe",
+        "weck"
+      ],
+      "word_patterns": [
+        "\\bbrot\\b",
+        "[a-zäöüß]+brot\\b"
+      ]
+    },
+    {
+      "emoji": "🍝",
+      "substrings": [
+        "nudel",
+        "pasta",
+        "spaghetti",
+        "penne",
+        "fusilli",
+        "rigatoni",
+        "tagliatelle",
+        "lasagne",
+        "gnocchi"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍚",
+      "substrings": [],
+      "word_patterns": [
+        "\\breis\\b"
+      ]
+    },
+    {
+      "emoji": "🍯",
+      "substrings": [
+        "honig"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧂",
+      "substrings": [],
+      "word_patterns": [
+        "\\bsalz\\b"
+      ]
+    },
+    {
+      "emoji": "🍲",
+      "substrings": [
+        "suppe",
+        "eintopf"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "💧",
+      "substrings": [
+        "wasser",
+        "mineralwasser",
+        "sprudel"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍺",
+      "substrings": [
+        "weizenbier"
+      ],
+      "word_patterns": [
+        "\\bbier\\b"
+      ]
+    },
+    {
+      "emoji": "🍷",
+      "substrings": [
+        "rotwein",
+        "weißwein",
+        "roséwein",
+        "glühwein"
+      ],
+      "word_patterns": [
+        "\\bwein\\b"
+      ]
+    },
+    {
+      "emoji": "🥂",
+      "substrings": [
+        "prosecco",
+        "champagner"
+      ],
+      "word_patterns": [
+        "\\bsekt\\b"
+      ]
+    },
+    {
+      "emoji": "🥤",
+      "substrings": [
+        "cola",
+        "fanta",
+        "sprite",
+        "spezi",
+        "limonade",
+        "schorle",
+        "eistee",
+        "energydrink"
+      ],
+      "word_patterns": [
+        "\\blimo\\b",
+        "\\bmate\\b"
+      ]
+    },
+    {
+      "emoji": "🍫",
+      "substrings": [
+        "schokolade",
+        "schokoriegel",
+        "praline"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍪",
+      "substrings": [
+        "keks"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍿",
+      "substrings": [
+        "popcorn"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍬",
+      "substrings": [
+        "bonbon",
+        "gummibärchen",
+        "lakritz"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "☕",
+      "substrings": [
+        "kaffee",
+        "espresso",
+        "cappuccino"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🍵",
+      "substrings": [
+        "kräutertee",
+        "schwarztee",
+        "grüntee",
+        "früchtetee",
+        "kamillentee",
+        "pfefferminztee"
+      ],
+      "word_patterns": [
+        "\\btee\\b"
+      ]
+    },
+    {
+      "emoji": "🥜",
+      "substrings": [
+        "erdnüsse",
+        "walnüsse",
+        "haselnüsse",
+        "cashew",
+        "pistazien",
+        "mandeln"
+      ],
+      "word_patterns": [
+        "\\bnüsse\\b"
+      ]
+    },
+    {
+      "emoji": "🧻",
+      "substrings": [
+        "toilettenpapier",
+        "klopapier",
+        "küchenrolle"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🧼",
+      "substrings": [
+        "handseife"
+      ],
+      "word_patterns": [
+        "\\bseife\\b"
+      ]
+    },
+    {
+      "emoji": "🧽",
+      "substrings": [
+        "schwamm",
+        "schwämme"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🪥",
+      "substrings": [
+        "zahnbürste",
+        "zahnpasta"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "🔋",
+      "substrings": [
+        "batterie"
+      ],
+      "word_patterns": []
+    },
+    {
+      "emoji": "💡",
+      "substrings": [
+        "glühbirne"
+      ],
+      "word_patterns": []
+    }
+  ],
+  "default_quick_add_items": [
+    {
+      "name": "Milch",
+      "emoji": "🥛",
+      "emoji_only": true
+    },
+    {
+      "name": "Eier",
+      "emoji": "🥚",
+      "emoji_only": true
+    },
+    {
+      "name": "Brot",
+      "emoji": "🍞",
+      "emoji_only": true
+    },
+    {
+      "name": "Butter",
+      "emoji": "🧈",
+      "emoji_only": true
+    },
+    {
+      "name": "Banane",
+      "emoji": "🍌",
+      "emoji_only": true
+    },
+    {
+      "name": "Tomaten",
+      "emoji": "🍅",
+      "emoji_only": true
+    },
+    {
+      "name": "Gurke",
+      "emoji": "🥒",
+      "emoji_only": true
+    },
+    {
+      "name": "Karotten",
+      "emoji": "🥕",
+      "emoji_only": true
+    },
+    {
+      "name": "Zwiebeln",
+      "emoji": "🧅",
+      "emoji_only": true
+    },
+    {
+      "name": "Knoblauch",
+      "emoji": "🧄",
+      "emoji_only": true
+    },
+    {
+      "name": "Scheibenkäse",
+      "emoji": "🧀",
+      "emoji_only": false
+    },
+    {
+      "name": "Streukäse",
+      "emoji": "🧀",
+      "emoji_only": false
+    },
+    {
+      "name": "Frischkäse",
+      "emoji": "🧀",
+      "emoji_only": false
+    },
+    {
+      "name": "Joghurt",
+      "emoji": "",
+      "emoji_only": false
+    },
+    {
+      "name": "Quark",
+      "emoji": "",
+      "emoji_only": false
+    },
+    {
+      "name": "Sprudel",
+      "emoji": "💧",
+      "emoji_only": false
+    }
+  ],
+  "common_autocomplete_products": [
+    "Apfel",
+    "Avocado",
+    "Baguette",
+    "Banane",
+    "Basilikum",
+    "Bier",
+    "Birne",
+    "Blumenkohl",
+    "Bohnen",
+    "Bratwurst",
+    "Brezel",
+    "Brokkoli",
+    "Brot",
+    "Brötchen",
+    "Butter",
+    "Champignons",
+    "Cola",
+    "Croissant",
+    "Dosentomaten",
+    "Eier",
+    "Erdbeeren",
+    "Feta",
+    "Fischstäbchen",
+    "Frischkäse",
+    "Gurke",
+    "Hackfleisch",
+    "Haferflocken",
+    "Hafermilch",
+    "Hähnchenbrust",
+    "Honig",
+    "Ingwer",
+    "Joghurt",
+    "Kaffee",
+    "Karotten",
+    "Kartoffeln",
+    "Ketchup",
+    "Knoblauch",
+    "Kokosmilch",
+    "Kräuterbutter",
+    "Küchenrolle",
+    "Lachs",
+    "Magerquark",
+    "Mais",
+    "Mandarinen",
+    "Mehl",
+    "Milch",
+    "Mozzarella",
+    "Müsli",
+    "Nudeln",
+    "Oliven",
+    "Olivenöl",
+    "Orangen",
+    "Paprika",
+    "Parmesan",
+    "Passierte Tomaten",
+    "Pesto",
+    "Pilze",
+    "Pizza",
+    "Pommes",
+    "Quark",
+    "Reis",
+    "Rucola",
+    "Sahne",
+    "Salami",
+    "Salat",
+    "Salz",
+    "Scheibenkäse",
+    "Schinken",
+    "Schokolade",
+    "Seife",
+    "Senf",
+    "Skyr",
+    "Spaghetti",
+    "Spinat",
+    "Sprudel",
+    "Spültabs",
+    "Streukäse",
+    "Tee",
+    "Toastbrot",
+    "Toilettenpapier",
+    "Tomaten",
+    "Tomatenmark",
+    "Vollkornbrot",
+    "Wasser",
+    "Weintrauben",
+    "Zahnpasta",
+    "Zitrone",
+    "Zucchini",
+    "Zucker",
+    "Zwiebeln"
+  ]
+}
