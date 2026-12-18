@@ -1,6 +1,6 @@
 [project]
 name = "AntigravityEinkaufsliste"
-version = "1.0"
+version = "1.0.1"
 
 [project.urls]
 Homepage = "https://github.com/Toru8u/AntigravityEinkaufsliste"
@@ -8,7 +8,7 @@ Repository = "https://github.com/Toru8u/AntigravityEinkaufsliste"
 
 [tool.flet]
 product = "AntigravityEinkaufsliste"
-build_number = 2
+build_number = 3
 
 [tool.flet.app]
 exclude = [

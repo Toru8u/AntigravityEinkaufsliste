@@ -192,5 +192,34 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TARGET_TAG }}
+          name: AntigravityEinkaufsliste ${{ env.TARGET_TAG }}
+          generate_release_notes: true
+          body: |
+            ## 🎉 Release – ${{ env.TARGET_TAG }}
+
+            Eine schlanke Einkaufslisten-App für **Web/iOS (PWA)**, **Android**, **macOS**, **Windows** und **Linux**, die eine ausgewählte Todoist-Aufgabe und deren Unteraufgaben als Einkaufsliste verwaltet.
+
+            ### 🌐 Direkt im Browser starten (Web-App / iPhone PWA)
+            👉 **https://toru8u.github.io/AntigravityEinkaufsliste/**
+
+            Läuft ohne Installation direkt im Browser – auf iPhone/iOS einfach in Safari über **Teilen → „Zum Home-Bildschirm“** wie eine App ablegen. Dein Todoist API-Token bleibt dabei ausschließlich lokal im Browser gespeichert.
+
+            ### 📦 Downloads & Installation (Assets unten)
+            - **Android:** `AntigravityEinkaufsliste_*.apk` herunterladen und installieren *(ggf. „Installation aus unbekannten Quellen“ zulassen)*.
+            - **macOS (Apple Silicon):** `*_macos_arm64.zip` entpacken. Da die App nicht von Apple notarisiert ist, vor dem ersten Start einmalig im Terminal ausführen:
+              ```bash
+              xattr -drs com.apple.quarantine AntigravityEinkaufsliste.app
+              open AntigravityEinkaufsliste.app
+              ```
+            - **Windows (x64):** `*_windows_x64.zip` entpacken und `AntigravityEinkaufsliste.exe` starten *(bei SmartScreen ggf. „Weitere Informationen → Trotzdem ausführen“)*.
+            - **Linux (x64):** `*_linux_x64.tar.gz` entpacken und starten.
+
+            Beim ersten Start öffnet sich der Einrichtungsdialog **Todoist-Verbindung** – dort einfach deinen persönlichen Todoist API-Token (`Todoist → Einstellungen → Integrationen → Entwickler`) eingeben, **„Aufgaben laden“** klicken und deine Einkaufsliste auswählen.
+
+            ### 🔐 Checksummen
+            Alle aktuellen SHA-256-Prüfsummen findest du in **`SHA256SUMS.txt`** in den Assets unten.
+
+            ---
+            *Hinweis: Inoffizielles Open-Source-Community-Projekt (MIT-Lizenz) – steht in keiner Verbindung zu Doist Inc. oder Todoist.*
           files: release-assets/*
           make_latest: true
