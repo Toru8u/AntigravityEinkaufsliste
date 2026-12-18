@@ -5,6 +5,7 @@ import tomllib
 
 DEFAULT_APP_VERSION = "1.0"
 DEFAULT_BUILD_NUMBER = 2
+GITHUB_REPO_URL = "https://github.com/Toru8u/AntigravityEinkaufsliste"
 
 
 def load_version_info(pyproject_path: Path | None = None) -> tuple[str, int]:

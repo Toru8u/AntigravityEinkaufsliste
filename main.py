@@ -5,7 +5,12 @@ import flet as ft
 import requests
 from todoist_api_python.api import TodoistAPI
 
-from app_version import APP_BUILD_NUMBER, APP_VERSION, format_version_label
+from app_version import (
+    APP_BUILD_NUMBER,
+    APP_VERSION,
+    GITHUB_REPO_URL,
+    format_version_label,
+)
 from categorizer import (
     CATEGORIES,
     DEFAULT_CATEGORY_ORDER,
@@ -1103,11 +1108,25 @@ def main(page: ft.Page):
             title=ft.Text("AntigravityEinkaufsliste"),
             content=ft.Column(
                 controls=[
-                    ft.Text(format_version_label(APP_VERSION, APP_BUILD_NUMBER)),
+                    ft.Text(
+                        format_version_label(APP_VERSION, APP_BUILD_NUMBER),
+                        weight=ft.FontWeight.W_600,
+                    ),
                     ft.Text(
                         "Inoffizielle Einkaufslisten-App für Todoist (nicht verbunden mit Doist).",
                         size=12,
                         color=ft.Colors.GREY_600,
+                    ),
+                    ft.Text(
+                        GITHUB_REPO_URL,
+                        size=12,
+                        color=ft.Colors.BLUE_700,
+                        selectable=True,
+                    ),
+                    ft.TextButton(
+                        "GitHub-Projekt öffnen",
+                        icon=ft.Icons.OPEN_IN_NEW,
+                        on_click=lambda _: page.launch_url(GITHUB_REPO_URL),
                     ),
                 ],
                 tight=True,

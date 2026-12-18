@@ -2,6 +2,10 @@
 name = "AntigravityEinkaufsliste"
 version = "1.0"
 
+[project.urls]
+Homepage = "https://github.com/Toru8u/AntigravityEinkaufsliste"
+Repository = "https://github.com/Toru8u/AntigravityEinkaufsliste"
+
 [tool.flet]
 product = "AntigravityEinkaufsliste"
 build_number = 2

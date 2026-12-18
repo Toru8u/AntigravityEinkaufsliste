@@ -3,8 +3,10 @@ import tempfile
 import unittest
 
 from app_version import (
+    APP_VERSION,
     DEFAULT_APP_VERSION,
     DEFAULT_BUILD_NUMBER,
+    GITHUB_REPO_URL,
     format_version_label,
     load_version_info,
 )
@@ -15,6 +17,11 @@ class AppVersionTests(unittest.TestCase):
         version, build_number = load_version_info()
         self.assertEqual(version, "1.0")
         self.assertEqual(build_number, 2)
+        self.assertEqual(APP_VERSION, "1.0")
+        self.assertEqual(
+            GITHUB_REPO_URL,
+            "https://github.com/Toru8u/AntigravityEinkaufsliste",
+        )
 
     def test_format_version_label(self):
         self.assertEqual(format_version_label("1.0"), "Version 1.0")
