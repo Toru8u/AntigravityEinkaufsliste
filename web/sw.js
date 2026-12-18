@@ -1,4 +1,4 @@
-const CACHE_NAME = "einkaufsliste-pwa-v1";
+const CACHE_NAME = "einkaufsliste-pwa-v2";
 const APP_SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,9 @@ const APP_SHELL_ASSETS = [
   "./catalog.json",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {

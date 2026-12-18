@@ -32,3 +32,10 @@ exclude = [
     "test_web_catalog.py",
     "web",
 ]
+
+[tool.flet.android]
+adaptive_icon_background = "#1E3A8A"
+
+[tool.flet.splash]
+color = "#F8FAFC"
+dark_color = "#0F172A"
