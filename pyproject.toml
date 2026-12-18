@@ -15,6 +15,7 @@ exclude = [
     ".env",
     ".env.example",
     ".git",
+    ".github",
     ".gitignore",
     ".venv",
     "__pycache__",

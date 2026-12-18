@@ -12,6 +12,10 @@ Eine schlanke Einkaufslisten-App auf Basis von [Flet](https://flet.dev/) für De
 - **Schnellauswahl & Autovervollständigung:** Häufig gekaufte Artikel als konfigurierbare Favoriten-Chips mit einem Tipp hinzufügen oder per `+` die Menge erhöhen.
 - **Aufräumen:** Abgeschlossene Unteraufgaben der Einkaufsliste bei Bedarf gesammelt und endgültig aus Todoist entfernen.
 
+## Downloads
+
+Fertige Builds für **Android (APK)**, **Windows**, **Linux** und **macOS** werden automatisch über GitHub Actions erstellt und unter [Releases](https://github.com/Toru8u/AntigravityEinkaufsliste/releases) bereitgestellt.
+
 ## Installation & Start
 
 ```bash
