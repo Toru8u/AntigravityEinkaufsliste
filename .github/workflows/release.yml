@@ -132,28 +132,28 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          cp build/apk/app-release.apk "dist/AntigravityEinkaufsliste_${APP_VERSION}.apk"
+          cp build/apk/app-release.apk "dist/Einkaufsliste_${APP_VERSION}.apk"
 
       - name: Package Linux bundle
         if: matrix.target == 'linux'
         shell: bash
         run: |
           mkdir -p dist
-          tar -czf "dist/AntigravityEinkaufsliste_${APP_VERSION}_linux_x64.tar.gz" -C build/linux .
+          tar -czf "dist/Einkaufsliste_${APP_VERSION}_linux_x64.tar.gz" -C build/linux .
 
       - name: Package Windows bundle
         if: matrix.target == 'windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          Compress-Archive -Path build\windows\* -DestinationPath "dist\AntigravityEinkaufsliste_$($env:APP_VERSION)_windows_x64.zip" -Force
+          Compress-Archive -Path build\windows\* -DestinationPath "dist\Einkaufsliste_$($env:APP_VERSION)_windows_x64.zip" -Force
 
       - name: Package macOS app bundle
         if: matrix.target == 'macos'
         shell: bash
         run: |
           mkdir -p dist
-          ditto -c -k --sequesterRsrc --keepParent build/macos/*.app "dist/AntigravityEinkaufsliste_${APP_VERSION}_macos_arm64.zip"
+          ditto -c -k --sequesterRsrc --keepParent build/macos/*.app "dist/Einkaufsliste_${APP_VERSION}_macos_arm64.zip"
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -177,7 +177,7 @@ jobs:
       - name: Generate SHA256SUMS.txt
         run: |
           cd release-assets
-          sha256sum AntigravityEinkaufsliste_* > SHA256SUMS.txt
+          sha256sum Einkaufsliste_* > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Determine target release tag
@@ -192,7 +192,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.TARGET_TAG }}
-          name: AntigravityEinkaufsliste ${{ env.TARGET_TAG }}
+          name: Einkaufsliste ${{ env.TARGET_TAG }}
           generate_release_notes: true
           body: |
             ## 🎉 Release – ${{ env.TARGET_TAG }}
@@ -205,13 +205,13 @@ jobs:
             Läuft ohne Installation direkt im Browser – auf iPhone/iOS einfach in Safari über **Teilen → „Zum Home-Bildschirm“** wie eine App ablegen. Dein Todoist API-Token bleibt dabei ausschließlich lokal im Browser gespeichert.
 
             ### 📦 Downloads & Installation (Assets unten)
-            - **Android:** `AntigravityEinkaufsliste_*.apk` herunterladen und installieren *(ggf. „Installation aus unbekannten Quellen“ zulassen)*.
+            - **Android:** `Einkaufsliste_*.apk` herunterladen und installieren *(ggf. „Installation aus unbekannten Quellen“ zulassen)*.
             - **macOS (Apple Silicon):** `*_macos_arm64.zip` entpacken. Da die App nicht von Apple notarisiert ist, vor dem ersten Start einmalig im Terminal ausführen:
               ```bash
-              xattr -drs com.apple.quarantine AntigravityEinkaufsliste.app
-              open AntigravityEinkaufsliste.app
+              xattr -drs com.apple.quarantine Einkaufsliste.app
+              open Einkaufsliste.app
               ```
-            - **Windows (x64):** `*_windows_x64.zip` entpacken und `AntigravityEinkaufsliste.exe` starten *(bei SmartScreen ggf. „Weitere Informationen → Trotzdem ausführen“)*.
+            - **Windows (x64):** `*_windows_x64.zip` entpacken und `Einkaufsliste.exe` starten *(bei SmartScreen ggf. „Weitere Informationen → Trotzdem ausführen“)*.
             - **Linux (x64):** `*_linux_x64.tar.gz` entpacken und starten.
 
             Beim ersten Start öffnet sich der Einrichtungsdialog **Todoist-Verbindung** – dort einfach deinen persönlichen Todoist API-Token (`Todoist → Einstellungen → Integrationen → Entwickler`) eingeben, **„Aufgaben laden“** klicken und deine Einkaufsliste auswählen.

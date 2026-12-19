@@ -1,4 +1,4 @@
-# AntigravityEinkaufsliste
+# Einkaufsliste
 
 **Version:** 1.0.1 · **Lizenz:** [MIT](LICENSE) · **GitHub:** [Toru8u/AntigravityEinkaufsliste](https://github.com/Toru8u/AntigravityEinkaufsliste)
 
@@ -27,8 +27,8 @@ Fertige Builds für **Android (APK)**, **Windows**, **Linux** und **macOS** werd
 Da das macOS-App-Bundle nicht von Apple notarisiert/signiert ist, blockiert macOS Gatekeeper den ersten Start nach dem Entpacken der ZIP-Datei unter Umständen. Entferne in diesem Fall im Terminal einmalig das Quarantäne-Attribut:
 
 ```bash
-xattr -drs com.apple.quarantine AntigravityEinkaufsliste.app
-open AntigravityEinkaufsliste.app
+xattr -drs com.apple.quarantine Einkaufsliste.app
+open Einkaufsliste.app
 ```
 
 ## Installation & Start

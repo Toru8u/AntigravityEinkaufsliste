@@ -47,7 +47,7 @@ class AppVersionTests(unittest.TestCase):
 
         project_dir = Path(__file__).resolve().parent
         get_pyproject = load_pyproject_toml(project_dir)
-        self.assertEqual(get_pyproject("project.name"), "AntigravityEinkaufsliste")
+        self.assertEqual(get_pyproject("project.name"), "Einkaufsliste")
         self.assertEqual(get_pyproject("project.version"), "1.0.1")
         self.assertEqual(get_pyproject("tool.flet.build_number"), 3)
 

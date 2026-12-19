@@ -1105,7 +1105,7 @@ def main(page: ft.Page):
 
     def show_about_dialog(e):
         about_dialog = ft.AlertDialog(
-            title=ft.Text("AntigravityEinkaufsliste"),
+            title=ft.Text("Einkaufsliste"),
             content=ft.Column(
                 controls=[
                     ft.Text(

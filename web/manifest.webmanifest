@@ -1,5 +1,5 @@
 {
-  "name": "AntigravityEinkaufsliste",
+  "name": "Einkaufsliste",
   "short_name": "Einkaufsliste",
   "description": "Schnelle Einkaufslisten-PWA für Todoist mit Sortierung, Emojis und Favoriten.",
   "start_url": "./",
