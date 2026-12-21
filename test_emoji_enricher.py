@@ -83,6 +83,12 @@ class EmojiEnricherTests(unittest.TestCase):
         self.assertEqual(get_product_emoji("Weintrauben"), "🍇")
         self.assertEqual(get_product_emoji("Schweinefilet"), "🥩")
         self.assertEqual(get_product_emoji("Teelichter"), "🕯️")
+        self.assertEqual(get_product_emoji("2x Fürst von Metternich"), "🥂")
+        self.assertEqual(get_product_emoji("KitKat"), "🍫")
+        self.assertEqual(get_product_emoji("Duplo"), "🍫")
+        self.assertEqual(get_product_emoji("Kovertüre"), "🍫")
+        self.assertEqual(get_product_emoji("Sonnenblumenkerne"), "🌻")
+        self.assertEqual(get_product_emoji("Antipasti"), "🫒")
 
     def test_all_configured_emojis_match_has_emoji(self):
         for rule in (*_EMOJI_OVERRIDE_RULES, *_PRODUCT_EMOJI_RULES):

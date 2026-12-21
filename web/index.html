@@ -214,6 +214,27 @@
     </div>
   </dialog>
 
+  <!-- 6. Artikel bearbeiten -->
+  <dialog id="editTaskDialog" closedby="any" aria-labelledby="editTaskDialogTitle">
+    <form class="dialog-body" id="editTaskForm">
+      <div class="dialog-header">
+        <h2 id="editTaskDialogTitle">Artikel bearbeiten</h2>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Schließen">✕</button>
+      </div>
+      <div class="dialog-content">
+        <label class="field-label">
+          Artikel
+          <input type="text" class="input" id="editTaskInput" autocomplete="off">
+        </label>
+        <p class="status-line is-error" id="editTaskError" hidden></p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn" data-close-dialog>Abbrechen</button>
+        <button type="submit" class="btn btn-primary" id="saveEditTaskBtn">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
   <script type="module" src="./app.js"></script>
 </body>
 </html>

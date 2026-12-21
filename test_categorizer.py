@@ -73,6 +73,20 @@ class CategorizerTests(unittest.TestCase):
         self.assertEqual(categorize_item("Käsekuchen").id, "brot")
         self.assertEqual(categorize_item("Unbekanntes Produkt XYZ").id, "sonstiges")
 
+    def test_new_item_categorizations(self):
+        self.assertEqual(categorize_item("2x Fürst von Metternich").id, "getraenke")
+        self.assertEqual(categorize_item("KitKat").id, "snacks")
+        self.assertEqual(categorize_item("Kit Kat").id, "snacks")
+        self.assertEqual(categorize_item("Duplo").id, "snacks")
+        self.assertEqual(categorize_item("Kovertüre").id, "vorrat")
+        self.assertEqual(categorize_item("Kuvertüre").id, "vorrat")
+        self.assertEqual(categorize_item("Schokoladenkuvertüre").id, "vorrat")
+        self.assertEqual(categorize_item("Peperoni").id, "gemuese")
+        self.assertEqual(categorize_item("Peperoni 🌶️").id, "gemuese")
+        self.assertEqual(categorize_item("Sonnenblumenkerne").id, "snacks")
+        self.assertEqual(categorize_item("Kürbiskerne").id, "vorrat")
+        self.assertEqual(categorize_item("Antipasti").id, "vorrat")
+
     def test_normalize_category_order(self):
         self.assertEqual(normalize_category_order(None), list(DEFAULT_CATEGORY_ORDER))
         custom = normalize_category_order(["snacks", "snacks", "unknown", "gemuese"])

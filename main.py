@@ -295,6 +295,59 @@ def main(page: ft.Page):
         task.content = new_content
         refresh_tasks(list(current_tasks))
 
+    def open_edit_task_dialog(task):
+        if not ensure_configured():
+            return
+
+        def clear_error(_):
+            if edit_field.error_text:
+                edit_field.error_text = None
+                page.update()
+
+        def save_edit(_):
+            new_content = (edit_field.value or "").strip()
+            if not new_content:
+                edit_field.error_text = "Bitte einen Artikelnamen eingeben."
+                page.update()
+                return
+            if new_content == task.content:
+                page.close(dialog)
+                return
+            try:
+                update_task_content(get_api(), task.id, new_content)
+            except Exception as error:
+                print(f"Error updating task content: {error}")
+                page.open(ft.SnackBar(ft.Text(f"Fehler beim Umbenennen: {error}")))
+                return
+            task.content = new_content
+            page.close(dialog)
+            refresh_tasks(list(current_tasks))
+            page.open(ft.SnackBar(ft.Text("Artikel aktualisiert.")))
+
+        edit_field = ft.TextField(
+            label="Artikel",
+            value=task.content,
+            autofocus=True,
+            dense=True,
+            on_submit=save_edit,
+            on_change=clear_error,
+        )
+        dialog = ft.AlertDialog(
+            modal=True,
+            title=ft.Text("Artikel bearbeiten"),
+            content=edit_field,
+            actions_alignment=ft.MainAxisAlignment.END,
+            actions=[
+                ft.TextButton("Abbrechen", on_click=lambda _: page.close(dialog)),
+                ft.ElevatedButton("Speichern", on_click=save_edit),
+            ],
+        )
+        page.open(dialog)
+
+    def focus_task_input():
+        if task_input.current is not None:
+            task_input.current.focus()
+
     def clear_suggestions():
         suggestions_row.controls.clear()
         suggestions_row.visible = False
@@ -379,7 +432,11 @@ def main(page: ft.Page):
             category = categorize_item(task.content)
             task_row = ft.Row(
                 controls=[
-                    ft.Text(task.content, expand=True),
+                    ft.Container(
+                        content=ft.Text(task.content),
+                        expand=True,
+                        on_click=lambda e, t=task: open_edit_task_dialog(t),
+                    ),
                     ft.Text(category.display, size=12, color=ft.Colors.GREY_600),
                     ft.IconButton(
                         icon=ft.Icons.ADD,
@@ -387,6 +444,13 @@ def main(page: ft.Page):
                         visual_density=ft.VisualDensity.COMPACT,
                         tooltip="Menge erhöhen",
                         on_click=lambda e, t=task: increment_task_quantity(t),
+                    ),
+                    ft.IconButton(
+                        icon=ft.Icons.EDIT_OUTLINED,
+                        icon_size=18,
+                        visual_density=ft.VisualDensity.COMPACT,
+                        tooltip="Artikel bearbeiten",
+                        on_click=lambda e, t=task: open_edit_task_dialog(t),
                     ),
                     ft.IconButton(
                         icon=ft.Icons.DELETE_OUTLINE,
@@ -426,6 +490,7 @@ def main(page: ft.Page):
         task_input.current.value = ""
         clear_suggestions()
         refresh_tasks()
+        focus_task_input()
 
     def on_input_change(e):
         query = task_input.current.value or ""
@@ -457,6 +522,7 @@ def main(page: ft.Page):
             task_input.current.value = ""
             clear_suggestions()
             refresh_tasks()
+        focus_task_input()
 
     def resync_tasks(e):
         if not ensure_configured():
@@ -1146,6 +1212,11 @@ def main(page: ft.Page):
                 icon=ft.Icons.REFRESH,
                 tooltip="Neu laden",
                 on_click=resync_tasks,
+            ),
+            ft.IconButton(
+                icon=ft.Icons.SORT,
+                tooltip="Nach Supermarkt sortieren",
+                on_click=sort_items,
             ),
             ft.IconButton(
                 ft.Icons.WB_SUNNY_OUTLINED,

@@ -157,6 +157,14 @@
       ]
     },
     {
+      "category_id": "vorrat",
+      "substrings": [
+        "kuvertüre",
+        "kovertüre"
+      ],
+      "word_patterns": []
+    },
+    {
       "category_id": "snacks",
       "substrings": [
         "kartoffelchips",
@@ -225,7 +233,11 @@
         "vanillezucker",
         "kidneybohnen",
         "kichererbsen",
-        "dosenmais"
+        "dosenmais",
+        "kürbiskerne",
+        "pinienkerne",
+        "leinsamen",
+        "chiasamen"
       ],
       "word_patterns": []
     },
@@ -357,6 +369,7 @@
         "knoblauch",
         "ingwer",
         "chili",
+        "peperoni",
         "avocado",
         "kürbis",
         "spargel",
@@ -551,6 +564,7 @@
         "erbsen",
         "thunfisch",
         "oliven",
+        "antipasti",
         "kapern",
         "suppe",
         "eintopf",
@@ -577,6 +591,7 @@
         "sirup",
         "prosecco",
         "champagner",
+        "fürst von metternich",
         "alkoholfrei"
       ],
       "word_patterns": [
@@ -597,6 +612,7 @@
         "lakritz",
         "popcorn",
         "studentenfutter",
+        "sonnenblumenkerne",
         "erdnüsse",
         "cashew",
         "mandeln",
@@ -606,6 +622,9 @@
         "riegel",
         "müsliriegel",
         "schokoriegel",
+        "kitkat",
+        "kit kat",
+        "duplo",
         "knabber",
         "kräutertee",
         "schwarztee",
@@ -1046,7 +1065,8 @@
     {
       "emoji": "🫒",
       "substrings": [
-        "oliven"
+        "oliven",
+        "antipasti"
       ],
       "word_patterns": []
     },
@@ -1403,6 +1423,13 @@
       "word_patterns": []
     },
     {
+      "emoji": "🌻",
+      "substrings": [
+        "sonnenblumenkerne"
+      ],
+      "word_patterns": []
+    },
+    {
       "emoji": "💧",
       "substrings": [
         "wasser",
@@ -1436,7 +1463,8 @@
       "emoji": "🥂",
       "substrings": [
         "prosecco",
-        "champagner"
+        "champagner",
+        "fürst von metternich"
       ],
       "word_patterns": [
         "\\bsekt\\b"
@@ -1464,7 +1492,12 @@
       "substrings": [
         "schokolade",
         "schokoriegel",
-        "praline"
+        "praline",
+        "kitkat",
+        "kit kat",
+        "duplo",
+        "kuvertüre",
+        "kovertüre"
       ],
       "word_patterns": []
     },

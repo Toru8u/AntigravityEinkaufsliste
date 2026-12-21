@@ -42,6 +42,7 @@ const state = {
   workingFavorites: [],
   editingFavoriteIndex: null,
   workingCategories: [],
+  editingTask: null,
   isDeletingCompleted: false,
   toastTimer: null,
 };
@@ -101,6 +102,12 @@ const el = {
   aboutDialog: document.getElementById("aboutDialog"),
   aboutVersionText: document.getElementById("aboutVersionText"),
   aboutGithubLink: document.getElementById("aboutGithubLink"),
+
+  editTaskDialog: document.getElementById("editTaskDialog"),
+  editTaskForm: document.getElementById("editTaskForm"),
+  editTaskInput: document.getElementById("editTaskInput"),
+  editTaskError: document.getElementById("editTaskError"),
+  saveEditTaskBtn: document.getElementById("saveEditTaskBtn"),
 };
 
 function isConfigured() {
@@ -355,9 +362,13 @@ function renderSuggestions() {
     btn.className = "chip";
     btn.textContent = suggestion;
     btn.addEventListener("click", async () => {
+      if (!ensureConfigured()) {
+        return;
+      }
       await addTaskText(suggestion);
       el.taskInput.value = "";
       renderSuggestions();
+      el.taskInput.focus();
     });
     el.suggestionsRow.appendChild(btn);
   }
@@ -414,6 +425,14 @@ function renderTasks() {
     incBtn.textContent = "+";
     incBtn.addEventListener("click", () => incrementTaskQuantity(task));
 
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "icon-btn";
+    editBtn.title = "Bearbeiten";
+    editBtn.setAttribute("aria-label", `Bearbeiten: ${task.content}`);
+    editBtn.textContent = "✎";
+    editBtn.addEventListener("click", () => openEditTaskDialog(task));
+
     const delBtn = document.createElement("button");
     delBtn.type = "button";
     delBtn.className = "icon-btn";
@@ -422,7 +441,7 @@ function renderTasks() {
     delBtn.textContent = "🗑";
     delBtn.addEventListener("click", () => deleteTask(task));
 
-    actions.append(incBtn, delBtn);
+    actions.append(incBtn, editBtn, delBtn);
     li.append(main, actions);
     el.taskList.appendChild(li);
   }
@@ -532,6 +551,53 @@ async function incrementTaskQuantity(task) {
     renderTasks();
   } catch (error) {
     showToast(`Fehler beim Erhöhen der Menge: ${error.message}`);
+  }
+}
+
+function openEditTaskDialog(task) {
+  if (!ensureConfigured()) {
+    return;
+  }
+  state.editingTask = task;
+  el.editTaskInput.value = task.content;
+  el.editTaskError.hidden = true;
+  el.editTaskError.textContent = "";
+  openDialog(el.editTaskDialog);
+  el.editTaskInput.focus();
+  el.editTaskInput.select();
+}
+
+async function saveEditedTask(event) {
+  event.preventDefault();
+  const task = state.editingTask;
+  if (!task || !ensureConfigured()) {
+    return;
+  }
+  const newContent = el.editTaskInput.value.trim();
+  if (!newContent) {
+    el.editTaskError.textContent = "Bitte einen Artikelnamen eingeben.";
+    el.editTaskError.hidden = false;
+    el.editTaskInput.focus();
+    return;
+  }
+  if (newContent === task.content) {
+    el.editTaskDialog.close();
+    return;
+  }
+  el.saveEditTaskBtn.disabled = true;
+  try {
+    await todoistRequest(`/tasks/${encodeURIComponent(task.id)}`, {
+      method: "POST",
+      body: { content: newContent },
+    });
+    task.content = newContent;
+    el.editTaskDialog.close();
+    renderTasks();
+    showToast("Artikel aktualisiert.");
+  } catch (error) {
+    showToast(`Fehler beim Umbenennen: ${error.message}`);
+  } finally {
+    el.saveEditTaskBtn.disabled = false;
   }
 }
 
@@ -1084,12 +1150,17 @@ function wireEvents() {
     event.preventDefault();
     const raw = el.taskInput.value.trim();
     if (!raw) {
+      el.taskInput.focus();
+      return;
+    }
+    if (!ensureConfigured()) {
       return;
     }
     const enriched = addProductEmoji(raw, state.catalog, getCustomEmojis());
     await addTaskText(enriched);
     el.taskInput.value = "";
     renderSuggestions();
+    el.taskInput.focus();
   });
 
   el.taskInput.addEventListener("input", renderSuggestions);
@@ -1136,6 +1207,17 @@ function wireEvents() {
   });
 
   el.cleanupConfirmBtn.addEventListener("click", runDeleteCompleted);
+
+  el.editTaskForm.addEventListener("submit", saveEditedTask);
+  el.editTaskInput.addEventListener("input", () => {
+    if (!el.editTaskError.hidden) {
+      el.editTaskError.hidden = true;
+      el.editTaskError.textContent = "";
+    }
+  });
+  el.editTaskDialog.addEventListener("close", () => {
+    state.editingTask = null;
+  });
 }
 
 async function init() {
